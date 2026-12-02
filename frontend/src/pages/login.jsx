@@ -26,12 +26,13 @@ function Login() {
     try{
       const response=await API.post("/api/users/login",logindata)
       if(response.data.success===true){
+        localStorage.setItem("token",response.data.token)
       alert("Login successful");
-      navigate("/dashboard",{state:response.data.message})
+      navigate("/admin/userdetails",{state:response.data.message})
       }
     }
     catch(error){
-      console.log(error)
+      console.log(error.response.data)
     }
   }
   return(
