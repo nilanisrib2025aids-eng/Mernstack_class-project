@@ -3,7 +3,6 @@ const router = express.Router();
 
 
 const {registerUser, loginUser, getusers} = require("../controller/userController")
-const authheader=require("../middleware/authmiddleware");
 const authorizedrole=require("../middleware/rolemiddleware");
 const authmiddleware = require("../middleware/authmiddleware");
 
