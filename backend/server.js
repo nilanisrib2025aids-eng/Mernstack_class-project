@@ -9,18 +9,42 @@ connectDB()
 const authRoutes = require("./routes/authRoute")
 const userRoutes=require("./routes/userRoutes")
 const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware")
+const limiter = require("./middleware/ratelimitmiddleware")
 
 const app=express()
+
+const allowedorigins=["http://localhost:5173"]
+
+const corsOptions={
+    origin:function(origin,callback){
+        if(!origin){
+            return callback(null,true)
+        }
+        if(allowedorigins.includes(origin)){
+            callback(null,true)
+        }
+        else{
+            callback(new Error("Not allowed by CORS"))
+        }
+    },
+    methods:["GET","POST","PUT","DELETE","PATCH"],
+    allowedHeader:["Content-Type","Aithorization"]
+}
+
 app.use(cors())
 app.use(express.json())
 
-app.use("/api/auth",authRoutes);
-app.use("/api/users",userRoutes)
+
+app.use(limiter)
+
+app.use("/api/auth",limiter,authRoutes);
+app.use("/api/users",limiter,userRoutes);
+
 
 app.use(errorhandlingmiddleware)
 
 app.listen(5000,()=>{
-    console.log("Surever running on port 5000")
+    console.log("Server running on port 5000")
     console.log("Running..")
 
 })
