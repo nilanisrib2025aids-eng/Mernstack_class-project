@@ -13,7 +13,10 @@ const limiter = require("./middleware/ratelimitmiddleware")
 
 const app=express()
 
-const allowedorigins=["http://localhost:5173"]
+const allowedorigins=[
+    "http://localhost:5173",
+    "mernstack-class-project.vercel.app"
+]
 
 const corsOptions={
     origin:function(origin,callback){
