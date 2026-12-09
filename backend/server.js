@@ -26,8 +26,8 @@ const corsOptions={
         if(allowedorigins.includes(origin)){
             callback(null,true)
         }
-        else{
-            callback(new Error("Not allowed by CORS"))
+        else {
+            callback(null, false)
         }
     },
     methods:["GET","POST","PUT","DELETE","PATCH"],
