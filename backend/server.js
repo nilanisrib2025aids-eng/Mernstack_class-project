@@ -15,7 +15,7 @@ const app=express()
 
 const allowedorigins=[
     "http://localhost:5173",
-    "mernstack-class-project.vercel.app"
+    "https://mernstack-class-project.vercel.app"
 ]
 
 const corsOptions={

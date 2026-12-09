@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
-import { email } from 'zod';
 import API from '../components/api';
 import {jwtDecode} from "jwt-decode";
 
