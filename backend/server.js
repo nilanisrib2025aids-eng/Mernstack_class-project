@@ -31,10 +31,10 @@ const corsOptions={
         }
     },
     methods:["GET","POST","PUT","DELETE","PATCH"],
-    allowedHeader:["Content-Type","Aithorization"]
+    allowedHeaders:["Content-Type","Authorization"]
 }
 
-app.use(cors())
+app.use(cors(corsOptions))
 app.use(express.json())
 
 
@@ -46,8 +46,4 @@ app.use("/api/users",limiter,userRoutes);
 
 app.use(errorhandlingmiddleware)
 
-app.listen(5000,()=>{
-    console.log("Server running on port 5000")
-    console.log("Running..")
-
-})
+module.exports=app;
